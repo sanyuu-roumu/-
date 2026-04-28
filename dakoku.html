@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>勤怠打刻</title>
+</head>
+<body>
+  <h2>勤怠打刻</h2>
+  <button onclick="punch('in')">出勤</button>
+  <button onclick="punch('out')">退勤</button>
+
+  <script>
+    function punch(type) {
+      fetch("https://your-server.com/api/punch", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          user_id: 123, 
+          type: type,
+          timestamp: new Date().toISOString()
+        })
+      })
+      .then(res => res.json())
+      .then(data => alert(data.message));
+    }
+  </script>
+</body>
+</html>
